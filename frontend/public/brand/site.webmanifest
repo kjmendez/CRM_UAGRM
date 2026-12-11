@@ -1,0 +1,8 @@
+{
+  "name": "CRM | UAGRM Business School",
+  "short_name": "CRM UAGRM",
+  "icons": [{ "src": "/brand/uagrm-business-school-original.png", "sizes": "1500x715", "type": "image/png" }],
+  "theme_color": "#37454b",
+  "background_color": "#37454b",
+  "display": "standalone"
+}

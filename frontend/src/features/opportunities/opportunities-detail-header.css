@@ -1,0 +1,220 @@
+.opportunities-page--detail-view > .opportunity-detail .opportunity-detail__header {
+  padding: 0 0 0.5rem 4rem;
+}
+
+.opportunities-page--detail-mode-edit .detail-back {
+  height: 2.45rem;
+  left: 1.25rem;
+  top: 3.7rem;
+  width: 2.45rem;
+}
+
+.opportunities-page--detail-mode-edit > .notice {
+  margin: 0 0 0.75rem 4rem;
+  min-height: 2.45rem;
+}
+
+/* Embudo: una acción primaria de avance, seguida por conversión y cierre. */
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr;
+  padding: 0;
+}
+
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions > h3 {
+  color: #385159;
+  font-size: 0.72rem;
+  margin: 0 0 0.7rem;
+}
+
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions > .interaction-form:not(.opportunity-close-form) {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dce7e9;
+  border-radius: 0.9rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 1rem;
+}
+
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions > .interaction-form:not(.opportunity-close-form) .secondary-button {
+  background: #e30613;
+  color: #fff;
+}
+
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions > .opportunity-close-form {
+  background: #fffafb;
+  border: 1px solid #f1d9dc;
+  border-radius: 0.8rem;
+  display: grid;
+  gap: 0.65rem;
+  grid-column: auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 1rem 0 0;
+  padding: 0.9rem;
+}
+
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions > .opportunity-close-form::before {
+  color: #8b3b43;
+  content: 'Cierre de oportunidad';
+  font-size: 0.72rem;
+  font-weight: 850;
+  grid-column: 1 / -1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.opportunities-page--detail-tab-embudo > .application-create-card {
+  background: #f7fbf8;
+  border-color: #cee4d5;
+  box-shadow: none;
+  margin-top: 1rem;
+}
+
+.opportunities-page--detail-tab-embudo > .application-create-card h3 {
+  color: #28764b;
+}
+
+@media (max-width: 760px) {
+  .opportunities-page--detail-tab-embudo > .opportunity-stage-actions > .interaction-form:not(.opportunity-close-form),
+  .opportunities-page--detail-tab-embudo > .opportunity-stage-actions > .opportunity-close-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.opportunities-page--detail-tab-embudo > .opportunity-stage-actions,
+.opportunities-page--detail-tab-embudo > .application-create-card { display: none; }
+.opportunities-page--detail-tab-embudo { display: flex; flex-direction: column; }
+.opportunities-page--detail-tab-embudo > .opportunity-detail-tabs { order: 1; }
+.opportunities-page--detail-tab-embudo > .opportunity-detail { order: 2; }
+.opportunities-page--detail-tab-embudo > .funnel-workspace { order: 3; }
+.funnel-workspace { background: #fff; border: 1px solid #dce7e9; border-radius: 1rem; display: grid; gap: 1rem; margin-top: 0.5rem; padding: 1.15rem; }
+.funnel-workspace__heading { display: flex; justify-content: space-between; }
+.funnel-workspace__heading h3 { color: #263f47; font-size: 1.05rem; margin: 0.25rem 0; }
+.funnel-workspace__heading p:last-child { color: #60757d; font-size: 0.82rem; margin: 0; }
+.funnel-workspace__tabs { border-bottom: 1px solid #dce7e9; display: flex; gap: 0.35rem; padding-bottom: 0.65rem; }
+.funnel-workspace__tabs button { background: transparent; border: 0; border-radius: 0.5rem; color: #60757d; cursor: pointer; font: 750 0.8rem var(--sans); min-height: 2.2rem; padding: 0.4rem 0.75rem; }
+.funnel-workspace__tabs button.active { background: #e30613; color: #fff; }
+.funnel-workspace__form { align-items: end; display: grid; gap: 0.8rem; grid-template-columns: minmax(0, 1fr) auto; }
+.funnel-workspace__form label { color: #455c64; display: grid; font-size: 0.76rem; font-weight: 750; gap: 0.38rem; }
+.funnel-workspace__form select,.funnel-workspace__form input { background: #f8fafb; border: 1px solid #dce6e8; border-radius: 0.6rem; font: inherit; min-height: 2.6rem; padding: 0 0.7rem; }
+.funnel-workspace__form--danger { background: #fffafb; border: 1px solid #f1d9dc; border-radius: 0.75rem; grid-template-columns: 1fr 1fr auto; padding: 0.9rem; }
+.funnel-workspace__wide { grid-column: 1 / -2; }
+.funnel-workspace__closed { align-items: center; background: #f8fafb; border-radius: 0.75rem; display: flex; gap: 1rem; justify-content: space-between; padding: 1rem; }
+.funnel-workspace__closed p { margin: 0; }
+@media (max-width: 760px) { .funnel-workspace__form,.funnel-workspace__form--danger { grid-template-columns: 1fr; }.funnel-workspace__wide { grid-column: auto; }.funnel-workspace__closed { align-items: stretch; flex-direction: column; } }
+
+.dashboard-content.opportunities-page--detail-view.opportunities-page--detail-mode-edit {
+  padding-top: 0.5rem;
+}
+
+/* El panel de historial se desplaza con rueda o trackpad; la barra solo se revela al interactuar. */
+.opportunities-page--detail-view .opportunity-detail__grid {
+  scrollbar-width: none;
+}
+
+.opportunities-page--detail-view .opportunity-detail__grid:hover,
+.opportunities-page--detail-view .opportunity-detail__grid:focus-within {
+  scrollbar-width: thin;
+}
+
+.opportunities-page--detail-view .opportunity-detail__grid::-webkit-scrollbar {
+  width: 0;
+}
+
+.opportunities-page--detail-view .opportunity-detail__grid:hover::-webkit-scrollbar,
+.opportunities-page--detail-view .opportunity-detail__grid:focus-within::-webkit-scrollbar {
+  width: 0.35rem;
+}
+
+.opportunities-page--detail-view .opportunity-detail__grid::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.opportunities-page--detail-view .opportunity-detail__grid:hover::-webkit-scrollbar-thumb,
+.opportunities-page--detail-view .opportunity-detail__grid:focus-within::-webkit-scrollbar-thumb {
+  background: #b9c8cb;
+}
+
+.opportunities-page--detail-tab-historial > .opportunity-detail .opportunity-detail__grid {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.opportunities-page--detail-tab-historial > .opportunity-detail .activity-list {
+  max-height: none;
+  overflow: visible;
+  padding: 1rem;
+}
+
+.opportunities-page--detail-tab-historial > .opportunity-detail .opportunity-detail__grid > div:nth-child(2) > h3 {
+  background: var(--canvas);
+  margin: -1.15rem -1.15rem 0;
+  padding: 1rem 1.15rem 0.85rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 0 0.65rem 0.75rem -0.8rem #223b414d;
+}
+
+.dashboard-content.opportunities-page--detail-view.opportunities-page--detail-mode-edit.opportunities-page--detail-tab-historial {
+  box-sizing: border-box;
+  height: calc(100svh - 4.6rem);
+  overflow: hidden;
+}
+
+.opportunities-page--detail-tab-historial > .opportunity-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.opportunities-page--detail-tab-historial > .opportunity-detail .opportunity-detail__grid {
+  flex: 1;
+}
+
+.opportunities-page--detail-mode-view > .opportunity-operational-detail {
+  box-sizing: border-box;
+  height: calc(100svh - 11rem - 5svh);
+  max-height: calc(100svh - 11rem - 5svh);
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.opportunities-page--detail-mode-view > .opportunity-operational-detail .compact-list,
+.opportunities-page--detail-mode-view > .opportunity-operational-detail .activity-list {
+  max-height: calc(100svh - 16rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.opportunities-page--detail-mode-view > .opportunity-operational-detail .activity-list {
+  padding-right: 0.35rem;
+}
+
+.opportunities-page--detail-mode-view > .opportunity-operational-detail > .panel-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.opportunities-page--detail-mode-view > .opportunity-operational-detail .compact-list,
+.opportunities-page--detail-mode-view > .opportunity-operational-detail .activity-list {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}

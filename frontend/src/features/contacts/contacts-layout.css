@@ -1,0 +1,4 @@
+.contacts-row,.contacts-row--heading{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.8fr) minmax(7.5rem,max-content) minmax(7rem,max-content)}
+.contacts-row--heading>span:last-child,.contacts-row>.row-actions{justify-self:end}
+@media(max-width:760px){.contacts-row,.contacts-row--heading{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) max-content max-content}}
+@media(max-width:600px){.contacts-row,.contacts-row--heading{grid-template-columns:minmax(0,1fr) max-content max-content}}

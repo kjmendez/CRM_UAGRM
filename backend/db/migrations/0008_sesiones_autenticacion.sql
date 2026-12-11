@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS crm.sesiones_usuario (sesion_id uuid PRIMARY KEY, usuario_id bigint NOT NULL REFERENCES crm.usuarios(usuario_id), refresh_token_hash text NOT NULL UNIQUE, expira_en timestamptz NOT NULL, revocada_en timestamptz, creada_en timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS crm.tokens_recuperacion_contrasena (token_id uuid PRIMARY KEY, usuario_id bigint NOT NULL REFERENCES crm.usuarios(usuario_id), token_hash text NOT NULL UNIQUE, expira_en timestamptz NOT NULL, usado_en timestamptz, creada_en timestamptz NOT NULL DEFAULT now());

@@ -1,0 +1,53 @@
+import { useEffect, useState } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import brandShield from '../assets/brand/official/isotipo_escudo_transparente.png'
+import brandHeaderWordmark from '../assets/brand/official/logo_horizontal_monocromo_slate.png'
+import brandSidebarWordmark from '../assets/brand/official/logo_horizontal_blanco_transparente.png'
+import { getSession, signOut } from '../core/auth/session'
+import { AppIcon } from '../shared/icons/AppIcon'
+import { getAlerts, getNotifications } from '../features/alerts/alerts.api'
+
+const groups = [
+  { id: 'admissions', label: 'Admisiones', icon: 'briefcase', items: [['Oportunidades', '/dashboard/oportunidades'], ['Contactos', '/dashboard/contactos']] },
+  { id: 'academic', label: 'Seguimiento', icon: 'task-square', items: [['Tareas', '/dashboard/tareas'], ['Alertas', '/dashboard/alertas'], ['Postulaciones', '/dashboard/postulaciones'], ['Matrículas', '/dashboard/matriculas']] },
+  { id: 'marketing', label: 'Marketing', icon: 'people', items: [['Campañas', '/dashboard/campanas'], ['Eventos', '/dashboard/eventos'], ['Audiencias', '/dashboard/audiencias']], roles: ['ADMIN', 'DIRECTOR', 'MARKETING'] },
+  { id: 'analysis', label: 'Análisis', icon: 'chart', items: [['Reportes', '/dashboard/reportes']] },
+  { id: 'admin', label: 'Administración', icon: 'setting', items: [['Usuarios', '/dashboard/usuarios'], ['Programas', '/dashboard/programas'], ['Trazabilidad', '/dashboard/auditoria']], roles: ['ADMIN', 'DIRECTOR'] },
+]
+
+const navigationSections = [['management', 'Gestión'], ['intelligence', 'Inteligencia'], ['system', 'Sistema']]
+const sectionForGroup = { admissions: 'management', academic: 'management', marketing: 'intelligence', analysis: 'intelligence', admin: 'system' }
+
+export default function DashboardLayout() {
+  const [menuOpen, setMenuOpen] = useState(false); const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false); const [expanded, setExpanded] = useState(null); const [flyoutPosition, setFlyoutPosition] = useState(null); const [headerSearch, setHeaderSearch] = useState(''); const [alertCount, setAlertCount] = useState(0)
+  const navigate = useNavigate(); const location = useLocation(); const user = getSession()?.usuario
+  const closeMenu = () => { setMenuOpen(false) }
+  const closeFlyout = () => { setMenuOpen(false); setExpanded(null); setFlyoutPosition(null) }
+  const logout = () => { signOut(); navigate('/login', { replace: true }) }
+  const toggleGroup = (id) => { setExpanded((current) => current === id ? null : id) }
+  const collapseSidebar = () => { setIsSidebarCollapsed((collapsed) => !collapsed); setExpanded(null); setFlyoutPosition(null) }
+  const isGroupActive = (items) => items.some(([, to]) => location.pathname === to)
+  const submitHeaderSearch = (event) => { event.preventDefault(); const q = headerSearch.trim(); if (q) navigate(`/dashboard/oportunidades?busqueda=${encodeURIComponent(q)}`) }
+  useEffect(() => { let active = true; Promise.all([getAlerts(), getNotifications()]).then(([alerts, notifications]) => { if (active) setAlertCount((alerts ?? []).length + (notifications ?? []).filter((item) => !item.leidaEn).length) }).catch(() => {}); return () => { active = false } }, [])
+  const visibleGroups = groups.filter((group) => !group.roles || group.roles.includes(user?.rol))
+  const captureFlyoutPosition = (event) => { if (!isSidebarCollapsed) return; const trigger = event.target.closest('button[aria-controls]'); if (!trigger) return; const rect = trigger.getBoundingClientRect(); setFlyoutPosition({ left: rect.right + 12, top: rect.top }) }
+  return <div className={`dashboard-shell ${isSidebarCollapsed ? 'dashboard-shell--collapsed' : ''}`}>
+    <aside className={`sidebar dashboard-sidebar ${menuOpen ? 'sidebar--open' : ''} ${isSidebarCollapsed ? 'sidebar--collapsed' : ''}`} onClick={captureFlyoutPosition}>
+      <div className="sidebar__mobile-controls"><button className="icon-button sidebar__close" onClick={closeMenu} aria-label="Cerrar menú" type="button"><AppIcon name="close-circle" /></button></div>
+      <div className="sidebar__topbar"><button aria-expanded={!isSidebarCollapsed} aria-label={isSidebarCollapsed ? 'Expandir menú' : 'Contraer menú'} className="navigation-link sidebar__toggle" onClick={collapseSidebar} title={isSidebarCollapsed ? 'Expandir menú' : 'Contraer menú'} type="button"><i aria-hidden="true" className="sidebar-collapse__icon" /></button><img className="sidebar__topbar-logo" src={brandSidebarWordmark} alt="UAGRM Business School" /><img className="sidebar__topbar-shield" src={brandShield} alt="" aria-hidden="true" /></div>
+      <nav className="sidebar__navigation sidebar__navigation--refined" aria-label="Principal"><NavLink className={({ isActive }) => `navigation-link ${isActive ? 'navigation-link--active' : ''}`} onClick={closeMenu} to="/dashboard" end title="Resumen"><AppIcon name="home" size={21} /><span>Resumen</span></NavLink>{navigationSections.map(([sectionId, sectionLabel]) => { const sectionGroups = visibleGroups.filter((group) => sectionForGroup[group.id] === sectionId); if (!sectionGroups.length) return null; return <section className="sidebar__section" key={sectionId}><p>{sectionLabel}</p>{sectionGroups.map((group) => { const open = expanded === group.id; const active = isGroupActive(group.items); const submenuId = `sidebar-submenu-${group.id}`; return <div className="navigation-group" key={group.id}><button aria-controls={submenuId} aria-expanded={open} className={`navigation-link navigation-group__trigger ${open ? 'navigation-group__trigger--open' : ''} ${active ? 'navigation-link--active-group' : ''}`} type="button" onClick={() => toggleGroup(group.id)} title={group.label}><AppIcon name={group.icon} size={21} /><span>{group.label}</span><AppIcon className="navigation-group__expand" name="arrow-down-01" size={17} /></button><div className={`navigation-submenu ${open && !isSidebarCollapsed ? 'navigation-submenu--open' : ''}`} id={submenuId}>{group.items.map(([label, to]) => <NavLink className={({ isActive }) => `navigation-submenu__link ${isActive ? 'navigation-submenu__link--active' : ''}`} key={to} onClick={closeMenu} to={to}><span>{label}</span></NavLink>)}</div>{isSidebarCollapsed && <div className={`navigation-flyout ${open ? 'navigation-flyout--open' : ''}`} role="menu" aria-label={group.label}>{group.items.map(([label, to]) => <NavLink className={({ isActive }) => `navigation-flyout__link ${isActive ? 'navigation-flyout__link--active' : ''}`} key={to} onClick={closeMenu} role="menuitem" to={to}>{label}</NavLink>)}</div>}</div>})}</section>})}</nav>
+      <nav className="sidebar__navigation" aria-label="Navegación principal"><NavLink className={({ isActive }) => `navigation-link ${isActive ? 'navigation-link--active' : ''}`} onClick={closeMenu} to="/dashboard" end title="Resumen"><AppIcon name="home" size={20} /><span>Resumen</span></NavLink>{groups.filter((group) => !group.roles || group.roles.includes(user?.rol)).map((group) => { const open = expanded === group.id; const active = isGroupActive(group.items); return <div className="navigation-group" key={group.id}><button className={`navigation-link navigation-group__trigger ${open ? 'navigation-group__trigger--open' : ''} ${active ? 'navigation-link--active-group' : ''}`} type="button" aria-expanded={!isSidebarCollapsed && open} onClick={() => toggleGroup(group.id)} title={group.label}><AppIcon name={group.icon} size={20} /><span>{group.label}</span><AppIcon className="navigation-group__expand" name={open ? 'minus-circle' : 'add-circle'} size={17} /></button>{!isSidebarCollapsed && open && <div className="navigation-submenu">{group.items.map(([label, to]) => <NavLink className={({ isActive }) => `navigation-submenu__link ${isActive ? 'navigation-submenu__link--active' : ''}`} key={to} onClick={closeMenu} to={to}><span>{label}</span></NavLink>)}</div>}</div>})}</nav>
+      <div className="sidebar__footer"><div className="profile-mini"><span>{user?.nombreCompleto?.charAt(0) ?? 'U'}</span><div><strong>{user?.nombreCompleto ?? 'Usuario'}</strong><small>{user?.rol?.replaceAll('_', ' ') ?? 'Usuario'}</small></div></div><button className="navigation-link navigation-link--button" onClick={logout} title="Cerrar sesión" type="button"><AppIcon name="logout-01" size={20} /><span>Cerrar sesión</span></button></div>
+    </aside>
+    {isSidebarCollapsed && expanded && flyoutPosition && (() => {
+      const group = visibleGroups.find((item) => item.id === expanded)
+      if (!group) return null
+      return <div className="sidebar-popup" style={{ left: flyoutPosition.left, top: flyoutPosition.top }} role="menu" aria-label={group.label}>
+        <strong>{group.label}</strong>
+        {group.items.map(([label, to]) => <NavLink className={({ isActive }) => `sidebar-popup__link ${isActive ? 'sidebar-popup__link--active' : ''}`} key={to} onClick={closeFlyout} role="menuitem" to={to}>{label}</NavLink>)}
+      </div>
+    })()}
+    {menuOpen && <button className="menu-overlay" aria-label="Cerrar menú" onClick={closeMenu} type="button" />}
+    <main className="dashboard-main"><header className="dashboard-header"><button className="icon-button menu-trigger" onClick={() => setMenuOpen(true)} type="button" aria-label="Abrir menú"><AppIcon name="menu" /></button><NavLink aria-label="Ir al resumen" className="header-brand" onClick={closeMenu} to="/dashboard" end><img className="header-brand__wordmark" src={brandHeaderWordmark} alt="UAGRM Business School" /><img className="header-brand__shield" src={brandShield} alt="UAGRM Business School" /></NavLink><form className="header-search" onSubmit={submitHeaderSearch} role="search"><AppIcon name="search-normal" size={19} /><input aria-label="Buscar en el CRM" onChange={(event) => setHeaderSearch(event.target.value)} placeholder="Buscar nombre, celular, correo o programa" value={headerSearch} /></form><div className="header-actions"><button className="header-icon" onClick={() => navigate('/dashboard/alertas')} type="button" aria-label={`Ver alertas${alertCount ? ` (${alertCount})` : ''}`}><AppIcon name="notification" />{alertCount > 0 && <span className="notification-dot">{alertCount > 9 ? '9+' : alertCount}</span>}</button><button className="profile-button" onClick={() => navigate('/dashboard/mi-cuenta')} type="button"><span className="user-initial">{user?.nombreCompleto?.charAt(0) ?? 'U'}</span><span className="profile-copy"><strong>{user?.nombreCompleto ?? 'Usuario'}</strong><small>CRM de posgrado</small></span><AppIcon name="arrow-down-01" size={16} /></button></div></header><Outlet /></main>
+  </div>
+}
